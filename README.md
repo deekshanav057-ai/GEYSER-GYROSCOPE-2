@@ -4,3 +4,4 @@
 - Document geyser eruption timing and hazards
 - Document level progression and stage goals
 - Document HUD and telemetry indicators
+- Document steam particle and visual effects
