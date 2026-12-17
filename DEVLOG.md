@@ -1,0 +1,120 @@
+﻿- Initialize Eclipse Tachometer core structure
+- Set up RPM gauge and needle physics
+- Add solar eclipse phase progression logic
+- Implement throttle and acceleration controls
+- Configure redline overdrive zone thresholds
+- Add eclipse shadow intensity multiplier
+- Implement gear shift timing mechanics
+- Add boost charge and heat buildup system
+- Update dashboard dial and glow styling
+- Add engine rev and eclipse audio cues
+- Implement lap and speed score tracking
+- Refine needle damping and spring response
+- Optimize gauge canvas rendering loop
+- Add warning indicator for engine overheat
+- Fix RPM clamping edge-case bug
+- Implement stage clear and reset flow
+- Add high score persistence check
+- Improve keyboard and touch input response
+- Clean up unused telemetry variables
+- Update Eclipse Tachometer devlog and final polish
+- Initialize Eclipse Tachometer core structure
+- Set up RPM gauge and needle physics
+- Add solar eclipse phase progression logic
+- Implement throttle and acceleration controls
+- Configure redline overdrive zone thresholds
+- Add eclipse shadow intensity multiplier
+- Implement gear shift timing mechanics
+- Add boost charge and heat buildup system
+- Update dashboard dial and glow styling
+- Add engine rev and eclipse audio cues
+- Implement lap and speed score tracking
+- Refine needle damping and spring response
+- Optimize gauge canvas rendering loop
+- Add warning indicator for engine overheat
+- Fix RPM clamping edge-case bug
+- Implement stage clear and reset flow
+- Add high score persistence check
+- Improve keyboard and touch input response
+- Clean up unused telemetry variables
+- Update Eclipse Tachometer devlog and final polish
+- Initialize Eclipse Tachometer core structure
+- Set up RPM gauge and needle physics
+- Add solar eclipse phase progression logic
+- Implement throttle and acceleration controls
+- Configure redline overdrive zone thresholds
+- Add eclipse shadow intensity multiplier
+- Implement gear shift timing mechanics
+- Add boost charge and heat buildup system
+- Update dashboard dial and glow styling
+- Add engine rev and eclipse audio cues
+- Implement lap and speed score tracking
+- Refine needle damping and spring response
+- Optimize gauge canvas rendering loop
+- Add warning indicator for engine overheat
+- Fix RPM clamping edge-case bug
+- Implement stage clear and reset flow
+- Add high score persistence check
+- Improve keyboard and touch input response
+- Clean up unused telemetry variables
+- Update Eclipse Tachometer devlog and final polish
+- Commit 1 - Initialize Eclipse Tachometer
+- Commit 2 - Setup RPM Gauge
+- Commit 3 - Add Eclipse Phase System
+- Commit 4 - Implement Throttle Controls
+- Commit 5 - Add Redline Overdrive
+- Commit 6 - Add Eclipse Shadow Effects
+- Commit 7 - Implement Gear Shifting
+- Commit 8 - Add Boost and Heat System
+- Commit 9 - Update Dashboard Styling
+- Commit 10 - Add Engine Audio
+- Commit 11 - Add Lap Score Tracking
+- Commit 12 - Improve Needle Physics
+- Commit 13 - Optimize Canvas Rendering
+- Commit 14 - Add Overheat Warning
+- Commit 15 - Fix RPM Clamping
+- Commit 16 - Add Stage Reset System
+- Commit 17 - Add High Score Storage
+- Commit 18 - Improve Input Controls
+- Commit 19 - Clean Up Game Variables
+- Commit 20 - Final Game Polish
+- Commit 1 - Initialize Eclipse Tachometer
+- Commit 2 - Setup RPM Gauge
+- Commit 3 - Add Eclipse Phase System
+- Commit 4 - Implement Throttle Controls
+- Commit 5 - Add Redline Overdrive
+- Commit 6 - Add Eclipse Shadow Effects
+- Commit 7 - Implement Gear Shifting
+- Commit 8 - Add Boost and Heat System
+- Commit 9 - Update Dashboard Styling
+- Commit 10 - Add Engine Audio
+- Commit 11 - Add Lap Score Tracking
+- Commit 12 - Improve Needle Physics
+- Commit 13 - Optimize Canvas Rendering
+- Commit 14 - Add Overheat Warning
+- Commit 15 - Fix RPM Clamping
+- Commit 16 - Add Stage Reset System
+- Commit 17 - Add High Score Storage
+- Commit 18 - Improve Input Controls
+- Commit 19 - Clean Up Game Variables
+- Commit 20 - Final Game Polish
+- Initialize Eclipse Tachometer core structure
+- Set up RPM gauge and needle physics
+- Add solar eclipse phase progression logic
+- Implement throttle and acceleration controls
+- Configure redline overdrive zone thresholds
+- Add eclipse shadow intensity multiplier
+- Implement gear shift timing mechanics
+- Add boost charge and heat buildup system
+- Update dashboard dial and glow styling
+- Add engine rev and eclipse audio cues
+- Implement lap and speed score tracking
+- Refine needle damping and spring response
+- Optimize gauge canvas rendering loop
+- Add warning indicator for engine overheat
+- Fix RPM clamping edge-case bug
+- Implement stage clear and reset flow
+- Add high score persistence check
+- Improve keyboard and touch input response
+- Clean up unused telemetry variables
+- Update Eclipse Tachometer devlog and final polish
