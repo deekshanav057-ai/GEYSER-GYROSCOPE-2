@@ -12,3 +12,4 @@
 - Document stage clear and reset flow
 - Document overheat warning system
 - Document performance and rendering notes
+- Finalize Geyser Gyroscope release documentation
