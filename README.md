@@ -5,3 +5,4 @@
 - Document level progression and stage goals
 - Document HUD and telemetry indicators
 - Document steam particle and visual effects
+- Document procedural Web Audio sound design
