@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G1264: GEYSER GYROSCOPE</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Main Gameplay Canvas -->
+    <canvas id="game-canvas" aria-label="G1264 Geyser Gyroscope Game Canvas"></canvas>
+
+    <!-- Ambient Menu Background Canvas -->
+    <canvas id="menu-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- ========================================================= -->
+    <!-- MAIN MENU OVERLAY                                         -->
+    <!-- ========================================================= -->
+    <section id="screen-menu" class="screen-overlay active" aria-label="Main Menu">
+      <div class="menu-container">
+        <div class="menu-top-bar">
+          <div class="facility-badge">
+            <span class="pulse-dot"></span>
+            <span>SECTOR G1264 // GEOTHERMAL RIG CONTROL</span>
+          </div>
+          <button id="btn-menu-sound" class="icon-btn" type="button" title="Toggle Sound" aria-label="Toggle Sound">
+            <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-svg icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span class="sound-label">AUDIO ON</span>
+          </button>
+        </div>
+
+        <div class="logo-stage">
+          <div class="gyro-emblem" aria-hidden="true">
+            <div class="emblem-ring ring-outer"></div>
+            <div class="emblem-ring ring-mid"></div>
+            <div class="emblem-ring ring-inner"></div>
+            <div class="emblem-core"></div>
+          </div>
+          <div class="logo-text-group">
+            <div class="logo-code">DESIGNATION // G1264</div>
+            <h1 class="game-title">GEYSER<span>GYROSCOPE</span></h1>
+            <p class="game-subtitle">VENT-STEAM PRECESSION &amp; THERMAL STABILIZATION PROTOCOL</p>
+          </div>
+        </div>
+
+        <div class="menu-progress-strip">
+          <div class="progress-stat">
+            <span class="stat-label">SECTORS CLEARED</span>
+            <span id="menu-cleared-count" class="stat-val">0 / 8</span>
+          </div>
+          <div class="progress-divider"></div>
+          <div class="progress-stat">
+            <span class="stat-label">TOTAL STARS</span>
+            <span id="menu-stars-count" class="stat-val">0 / 24</span>
+          </div>
+          <div class="progress-divider"></div>
+          <div class="progress-stat">
+            <span class="stat-label">HIGH SCORE</span>
+            <span id="menu-best-score" class="stat-val">0</span>
+          </div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button id="btn-play" class="btn btn-primary btn-xl" type="button">
+            <span class="btn-glow"></span>
+            <span class="btn-text">PLAY DEPLOYMENT</span>
+            <span id="btn-play-sub" class="btn-sub">SECTOR 01 — TRAINING GROUNDS</span>
+          </button>
+
+          <div class="menu-secondary-grid">
+            <button id="btn-level-select" class="btn btn-secondary" type="button">
+              <span class="btn-text">LEVEL SELECT</span>
+              <span class="btn-sub">8 GEOTHERMAL SECTORS</span>
+            </button>
+            <button id="btn-how-to-play" class="btn btn-secondary" type="button">
+              <span class="btn-text">HOW TO PLAY</span>
+              <span class="btn-sub">SYSTEM MANUAL</span>
+            </button>
+            <button id="btn-settings" class="btn btn-secondary" type="button">
+              <span class="btn-text">SETTINGS</span>
+              <span class="btn-sub">AUDIO &amp; CONTROLS</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- LEVEL SELECT OVERLAY                                      -->
+    <!-- ========================================================= -->
+    <section id="screen-levels" class="screen-overlay" aria-label="Level Selection">
+      <div class="panel-shell wide-shell">
+        <header class="panel-header">
+          <div>
+            <div class="panel-kicker">SECTOR NAVIGATION MATRIX</div>
+            <h2 class="panel-title">SELECT GEOTHERMAL SECTOR</h2>
+          </div>
+          <div class="header-right">
+            <div class="stars-summary-pill">
+              <span class="star-glyph">&#9733;</span>
+              <span id="levels-total-stars">0 / 24</span>
+            </div>
+            <button id="btn-levels-back" class="btn btn-ghost" type="button">BACK TO MENU</button>
+          </div>
+        </header>
+
+        <div id="level-grid" class="level-grid">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HOW TO PLAY MODAL                                         -->
+    <!-- ========================================================= -->
+    <section id="screen-howto" class="screen-overlay" aria-label="How To Play">
+      <div class="panel-shell modal-shell">
+        <header class="panel-header">
+          <div>
+            <div class="panel-kicker">OPERATOR BRIEFING</div>
+            <h2 class="panel-title">GYRO-RIG SYSTEMS MANUAL</h2>
+          </div>
+          <button id="btn-howto-close" class="btn btn-ghost" type="button">CLOSE</button>
+        </header>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <h3>1. MOVEMENT &amp; PRECESSION</h3>
+            <p>Use <kbd>A</kbd> / <kbd>D</kbd> or <kbd>&#8592;</kbd> / <kbd>&#8594;</kbd> to traverse platforms and apply active gyroscopic counter-torque against tilting decks.</p>
+          </div>
+          <div class="howto-card">
+            <h3>2. GYRO POWER &amp; STEAM LIFT</h3>
+            <p>Use <kbd>W</kbd> / <kbd>S</kbd> or <kbd>&#8593;</kbd> / <kbd>&#8595;</kbd> to throttle flywheel RPM. Higher power boosts stability damping and activates steam-lift shafts.</p>
+          </div>
+          <div class="howto-card">
+            <h3>3. STABILIZATION BOOST</h3>
+            <p>Press <kbd>SPACE</kbd> to fire emergency counter-steam jets, snapping tilted platforms level, shielding against pressure waves, and recovering stability.</p>
+          </div>
+          <div class="howto-card">
+            <h3>4. TEMPERATURE CYCLES</h3>
+            <p><strong>EXPANSION (HOT):</strong> Rapid steam lift, but high RPM builds thermal overload. <strong>CONTRACTION (COLD):</strong> Platforms stiffen and jolt harder — crank up power!</p>
+          </div>
+          <div class="howto-card">
+            <h3>5. DUAL TARGETS (SECTOR 06)</h3>
+            <p>Press <kbd>TAB</kbd> / <kbd>E</kbd> or click the target badge to alternate active gyro stabilization between Alpha and Beta platforms.</p>
+          </div>
+          <div class="howto-card">
+            <h3>6. MOBILE &amp; MOUSE</h3>
+            <p>On touch devices or via HUD controls, use the on-screen directional pad, power slider/buttons, and BOOST trigger. Press <kbd>ESC</kbd> anytime to pause.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SETTINGS MODAL                                            -->
+    <!-- ========================================================= -->
+    <section id="screen-settings" class="screen-overlay" aria-label="Settings">
+      <div class="panel-shell modal-shell narrow-shell">
+        <header class="panel-header">
+          <div>
+            <div class="panel-kicker">SYSTEM CONFIGURATION</div>
+            <h2 class="panel-title">AUDIO &amp; DISPLAY SETTINGS</h2>
+          </div>
+          <button id="btn-settings-close" class="btn btn-ghost" type="button">DONE</button>
+        </header>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Master Mute</div>
+              <div class="setting-desc">Silence all geothermal ambience and mechanical audio</div>
+            </div>
+            <label class="toggle-switch">
+              <input id="set-muted" type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Ambient / Music Volume</div>
+              <div class="setting-desc">Subterranean rumble and geothermal resonance</div>
+            </div>
+            <div class="range-wrap">
+              <input id="set-music-vol" type="range" min="0" max="100" value="65" />
+              <span id="set-music-val" class="range-val">65%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">SFX Volume</div>
+              <div class="setting-desc">Gyroscope spin, steam vents, geysers, and alerts</div>
+            </div>
+            <div class="range-wrap">
+              <input id="set-sfx-vol" type="range" min="0" max="100" value="80" />
+              <span id="set-sfx-val" class="range-val">80%</span>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Camera Screen Shake</div>
+              <div class="setting-desc">Impact shake during major geyser eruptions</div>
+            </div>
+            <label class="toggle-switch">
+              <input id="set-shake" type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">On-Screen Controls</div>
+              <div class="setting-desc">Always display clickable/touch rig controls during play</div>
+            </div>
+            <select id="set-touch-mode" class="select-input">
+              <option value="auto">Auto (Touch / Small Screens)</option>
+              <option value="on">Always On</option>
+              <option value="off">Off (Keyboard Only)</option>
+            </select>
+          </div>
+
+          <div class="setting-row danger-row">
+            <div class="setting-info">
+              <div class="setting-name">Reset Campaign Progress</div>
+              <div class="setting-desc">Clear saved scores, star ratings, and sector unlocks</div>
+            </div>
+            <button id="btn-reset-progress" class="btn btn-danger-outline" type="button">RESET DATA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- IN-GAME HUD                                               -->
+    <!-- ========================================================= -->
+    <div id="hud-layer" class="hud-layer hidden" aria-label="Game HUD">
+      <!-- Top HUD Bar -->
+      <div class="hud-top">
+        <div class="hud-cluster hud-left">
+          <div class="hud-badge">
+            <span id="hud-level-code" class="hud-kicker">SECTOR 01</span>
+            <span id="hud-level-name" class="hud-title">TRAINING GROUNDS</span>
+          </div>
+          <div class="hud-meter-card">
+            <div class="meter-head">
+              <span>STABILITY</span>
+              <span id="hud-stability-val" class="meter-num">100%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-stability-bar" class="meter-fill fill-cyan" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="hud-meter-card">
+            <div class="meter-head">
+              <span>GYRO POWER</span>
+              <span id="hud-power-val" class="meter-num">55%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-power-bar" class="meter-fill fill-amber" style="width: 55%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-center">
+          <div class="gyro-dial-widget" title="Live Gyroscope RPM &amp; Platform Tilt">
+            <canvas id="hud-gyro-dial" width="54" height="54"></canvas>
+            <div class="dial-readout">
+              <span class="dial-label">ROTOR RPM</span>
+              <span id="hud-rpm-val" class="dial-num">6,200</span>
+            </div>
+          </div>
+
+          <div class="hud-env-card">
+            <div class="env-row">
+              <span class="env-label">TEMP</span>
+              <span id="hud-temp-phase" class="temp-pill phase-neutral">NOMINAL</span>
+              <span id="hud-temp-val" class="env-num">215&deg;C</span>
+            </div>
+            <div class="env-row">
+              <span class="env-label">PRESSURE</span>
+              <div class="mini-track">
+                <div id="hud-pressure-bar" class="mini-fill" style="width: 30%"></div>
+              </div>
+              <span id="hud-pressure-val" class="env-num">30%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-right">
+          <div class="hud-obj-card">
+            <div class="meter-head">
+              <span id="hud-obj-label">ROUTE PROGRESS</span>
+              <span id="hud-obj-val" class="meter-num">0%</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-obj-bar" class="meter-fill fill-green" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="hud-timer-box">
+            <span class="hud-kicker">TIME</span>
+            <span id="hud-timer-val" class="timer-num">00:00.0</span>
+          </div>
+          <button id="btn-hud-pause" class="hud-pause-btn" type="button" title="Pause (ESC)" aria-label="Pause Game">
+            <span>||</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual-Target Switcher (Visible in Dual Gyro levels) -->
+      <div id="hud-dual-panel" class="hud-dual-panel hidden">
+        <button id="btn-dual-switch" class="dual-switch-btn" type="button">
+          <span class="dual-kicker">ACTIVE LINK [TAB / CLICK]</span>
+          <span id="dual-active-label" class="dual-target-name">UNIT ALPHA</span>
+        </button>
+        <div class="dual-bars">
+          <div class="dual-bar-row">
+            <span>ALPHA</span>
+            <div class="mini-track"><div id="dual-alpha-bar" class="mini-fill fill-cyan" style="width:100%"></div></div>
+            <span id="dual-alpha-val">100%</span>
+          </div>
+          <div class="dual-bar-row">
+            <span>BETA</span>
+            <div class="mini-track"><div id="dual-beta-bar" class="mini-fill fill-amber" style="width:100%"></div></div>
+            <span id="dual-beta-val">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tutorial / Alert Banner -->
+      <div id="hud-banner" class="hud-banner hidden" role="status">
+        <span id="hud-banner-tag" class="banner-tag">TUTORIAL</span>
+        <span id="hud-banner-text" class="banner-text">Press A / D to traverse and stabilize the platform.</span>
+      </div>
+
+      <!-- On-Screen / Mobile Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div class="touch-left">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Rotate / Move Left">&#9664;</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Rotate / Move Right">&#9654;</button>
+        </div>
+        <div class="touch-right">
+          <div class="touch-pwr-col">
+            <button id="touch-up" class="touch-btn touch-sm" type="button" aria-label="Increase Gyro Power">&#9650; PWR</button>
+            <button id="touch-down" class="touch-btn touch-sm" type="button" aria-label="Reduce Gyro Power">&#9660; PWR</button>
+          </div>
+          <button id="touch-boost" class="touch-btn touch-boost" type="button" aria-label="Stabilization Boost">
+            <span>BOOST</span>
+            <small id="touch-boost-pct">100%</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LEVEL INTRO OVERLAY                                       -->
+    <!-- ========================================================= -->
+    <section id="screen-intro" class="screen-overlay" aria-label="Level Introduction">
+      <div class="panel-shell intro-shell">
+        <div class="intro-badge-row">
+          <span id="intro-sector-num" class="sector-pill">SECTOR 01</span>
+          <span id="intro-difficulty" class="diff-pill">TUTORIAL</span>
+        </div>
+        <h2 id="intro-title" class="intro-title">GEOTHERMAL TRAINING GROUNDS</h2>
+        <p id="intro-desc" class="intro-desc">
+          Calibrate your vent-steam gyroscope across calm basins and reach the extraction dock.
+        </p>
+        <div class="intro-objective-box">
+          <div class="obj-kicker">MISSION OBJECTIVE</div>
+          <div id="intro-objective" class="obj-text">Reach the finish platform while maintaining balance.</div>
+        </div>
+        <div id="intro-hazard-tags" class="hazard-tags"></div>
+        <div class="intro-actions">
+          <button id="btn-intro-start" class="btn btn-primary btn-lg" type="button">INITIATE RIG</button>
+          <button id="btn-intro-levels" class="btn btn-ghost" type="button">SECTOR SELECT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAUSE OVERLAY                                             -->
+    <!-- ========================================================= -->
+    <section id="screen-pause" class="screen-overlay" aria-label="Pause Menu">
+      <div class="panel-shell modal-shell narrow-shell center-shell">
+        <div class="panel-kicker">SIMULATION SUSPENDED</div>
+        <h2 class="panel-title">RIG PAUSED</h2>
+        <div class="stack-actions">
+          <button id="btn-pause-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">RESTART SECTOR</button>
+          <button id="btn-pause-levels" class="btn btn-secondary" type="button">LEVEL SELECTION</button>
+          <button id="btn-pause-settings" class="btn btn-secondary" type="button">SETTINGS</button>
+          <button id="btn-pause-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VICTORY OVERLAY                                           -->
+    <!-- ========================================================= -->
+    <section id="screen-victory" class="screen-overlay" aria-label="Victory Screen">
+      <div class="panel-shell modal-shell narrow-shell center-shell victory-shell">
+        <div id="victory-kicker" class="panel-kicker">SECTOR STABILIZED</div>
+        <h2 id="victory-title" class="panel-title">EXTRACTION COMPLETE</h2>
+
+        <div id="victory-stars" class="victory-stars" aria-label="Star Rating">
+          <span class="v-star" data-star="1">&#9733;</span>
+          <span class="v-star" data-star="2">&#9733;</span>
+          <span class="v-star" data-star="3">&#9733;</span>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span class="res-label">TIME</span>
+            <span id="vic-time" class="res-val">00:24.3</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">STABILITY</span>
+            <span id="vic-stability" class="res-val">92%</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-label">SCORE</span>
+            <span id="vic-score" class="res-val accent-val">4,850</span>
+          </div>
+        </div>
+
+        <div id="vic-unlock-banner" class="unlock-banner hidden">
+          NEW SECTOR UNLOCKED: <span id="vic-unlock-name">SECTOR 02</span>
+        </div>
+
+        <div id="vic-campaign-banner" class="campaign-banner hidden">
+          ALL 8 GEOTHERMAL SECTORS STABILIZED — CORE CONTAINMENT SECURED!
+        </div>
+
+        <div class="stack-actions">
+          <button id="btn-vic-next" class="btn btn-primary" type="button">NEXT SECTOR</button>
+          <div class="row-actions">
+            <button id="btn-vic-replay" class="btn btn-secondary" type="button">REPLAY</button>
+            <button id="btn-vic-levels" class="btn btn-ghost" type="button">SECTORS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- GAME OVER OVERLAY                                         -->
+    <!-- ========================================================= -->
+    <section id="screen-gameover" class="screen-overlay" aria-label="Game Over Screen">
+      <div class="panel-shell modal-shell narrow-shell center-shell danger-shell">
+        <div class="panel-kicker danger-text">CONTAINMENT FAILURE</div>
+        <h2 class="panel-title">GYRO-RIG DESTABILIZED</h2>
+        <p id="gameover-reason" class="fail-reason">
+          Platform stability dropped to zero under extreme geothermal torque.
+        </p>
+
+        <div class="stack-actions">
+          <button id="btn-go-retry" class="btn btn-primary" type="button">INSTANT RETRY [R]</button>
+          <div class="row-actions">
+            <button id="btn-go-levels" class="btn btn-secondary" type="button">LEVEL SELECT</button>
+            <button id="btn-go-menu" class="btn btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts loaded in clean dependency order (works on both file:// and http://) -->
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
