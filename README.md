@@ -10,3 +10,4 @@
 - Document high score persistence
 - Document responsive canvas scaling
 - Document stage clear and reset flow
+- Document overheat warning system
