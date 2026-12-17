@@ -9,3 +9,4 @@
 - Document keyboard and touch input support
 - Document high score persistence
 - Document responsive canvas scaling
+- Document stage clear and reset flow
