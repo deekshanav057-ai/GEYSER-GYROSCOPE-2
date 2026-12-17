@@ -3,3 +3,4 @@
 - Document gyroscope physics mechanics
 - Document geyser eruption timing and hazards
 - Document level progression and stage goals
+- Document HUD and telemetry indicators
