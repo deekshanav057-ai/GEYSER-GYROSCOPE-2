@@ -8,3 +8,4 @@
 - Document procedural Web Audio sound design
 - Document keyboard and touch input support
 - Document high score persistence
+- Document responsive canvas scaling
